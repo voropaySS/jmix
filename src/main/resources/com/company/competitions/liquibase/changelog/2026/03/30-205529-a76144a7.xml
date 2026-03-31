@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="comp">
+        <createTable tableName="COMP_DOCUMENT">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_COMP_DOCUMENT"/>
+            </column>
+            <column name="FILE_" type="VARCHAR(255)"/>
+            <column name="NAME" type="VARCHAR(255)"/>
+            <column name="CONTENT" type="${byte[].type}"/>
+            <column name="EMPLOYEE_ID" type="UUID"/>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="${offsetDateTime.type}"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="${offsetDateTime.type}"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="comp">
+        <createIndex indexName="IDX_COMP_DOCUMENT_EMPLOYEE" tableName="COMP_DOCUMENT">
+            <column name="EMPLOYEE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="EMPLOYEE_ID" baseTableName="COMP_DOCUMENT"
+                                 constraintName="FK_COMP_DOCUMENT_ON_EMPLOYEE" referencedColumnNames="ID"
+                                 referencedTableName="COMP_EMPLOYEE"/>
+    </changeSet>
+    <changeSet id="3" author="comp">
+        <dropColumn columnName="effectivity" tableName="comp_employee"/>
+
+        <dropColumn columnName="salary" tableName="comp_employee"/>
+
+        <dropColumn columnName="skill" tableName="comp_employee"/>
+    </changeSet>
+</databaseChangeLog>
